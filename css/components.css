@@ -1,0 +1,151 @@
+/* =========================================
+   COMPONENTS
+   ========================================= */
+
+/* Branding */
+.branding h1 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.brand-accent {
+  color: var(--primary);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+  color: var(--on-primary);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(196, 154, 255, 0.2);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--on-surface-variant);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--on-surface);
+  background-color: var(--surface-bright);
+}
+
+/* Chips */
+.config-chip {
+  background-color: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.config-chip:hover {
+  background-color: var(--surface-bright);
+  color: var(--on-surface);
+}
+
+.config-chip.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 2px 8px rgba(196, 154, 255, 0.2);
+}
+
+/* =========================================
+   EDITOR SPECIFIC COMPONENTS
+   ========================================= */
+
+.line-numbers {
+  width: 48px;
+  min-width: 48px;
+  background-color: var(--surface-dim);
+  color: var(--on-surface-variant);
+  padding: 1rem 0;
+  text-align: right;
+  padding-right: 1rem;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  user-select: none;
+}
+
+.code-container {
+  flex-grow: 1;
+  position: relative;
+  overflow: auto; /* allows scrolling the inner content container */
+  background-color: var(--surface-container-high);
+}
+
+/* The textarea and pre must perfectly overlap */
+textarea#raw-input,
+pre#syntax-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 1rem;
+  border: none;
+  background: transparent;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre;
+  word-wrap: normal;
+  overflow: hidden; /* handled by code-container */
+}
+
+/* Textarea is for typing, visible caret, but invisible text */
+textarea#raw-input {
+  color: transparent;
+  caret-color: var(--on-surface);
+  resize: none;
+  z-index: 2; /* Sits on top to catch events */
+  outline: none;
+}
+
+textarea#raw-input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+/* Pre handles the highlighted colors */
+pre#syntax-layer {
+  z-index: 1; /* Sits underneath */
+  pointer-events: none; /* Let clicks pass to textarea */
+  color: var(--on-surface); /* default text color */
+}
+
+/* Syntax Token Colors mapped from tokens.css */
+.token-keyword { color: var(--syntax-keyword); }
+.token-string  { color: var(--syntax-string); }
+.token-number  { color: var(--syntax-number); }
+.token-boolean { color: var(--syntax-boolean); }
+.token-key     { color: var(--syntax-key); }
+.token-operator { color: var(--syntax-operator); }

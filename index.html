@@ -1,0 +1,360 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Toon Beautify | The Best Toon & JSON Formatter</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#c49aff",
+              "on-tertiary-fixed": "#0a5222",
+              "primary-fixed-dim": "#ae7ff0",
+              "surface-container-highest": "#20262f",
+              "tertiary-fixed": "#b8ffbd",
+              "on-surface": "#f1f3fc",
+              "secondary-dim": "#52a1f9",
+              outline: "#72757d",
+              tertiary: "#ebffe7",
+              "on-tertiary": "#2a6b38",
+              "surface-dim": "#0a0e14",
+              "surface-container-high": "#1b2028",
+              "outline-variant": "#44484f",
+              "primary-container": "#b989fc",
+              "surface-container": "#151a21",
+              "on-secondary-fixed": "#003562",
+              "surface-variant": "#20262f",
+              "secondary-container": "#0060aa",
+              "on-primary-fixed-variant": "#410380",
+              "tertiary-dim": "#aaf0b0",
+              "surface-container-low": "#0f141a",
+              "on-primary": "#410380",
+              "inverse-on-surface": "#51555c",
+              "on-primary-fixed": "#010004",
+              "error-dim": "#d73357",
+              "tertiary-container": "#b5fcba",
+              "surface-bright": "#262c36",
+              "on-error-container": "#ffb2b9",
+              "primary-fixed": "#bc8cff",
+              secondary: "#58a6ff",
+              "on-secondary-container": "#f6f7ff",
+              "secondary-fixed-dim": "#9dc6ff",
+              background: "#0a0e14",
+              "surface-container-lowest": "#000000",
+              "on-secondary": "#002649",
+              "inverse-surface": "#f8f9ff",
+              primary: "#c49aff",
+              "primary-dim": "#b687f9",
+              "on-tertiary-container": "#216331",
+              "inverse-primary": "#7546b4",
+              "on-background": "#f1f3fc",
+              "error-container": "#a70138",
+              "on-secondary-fixed-variant": "#005292",
+              "on-error": "#490013",
+              "on-tertiary-fixed-variant": "#2e6f3c",
+              "on-primary-container": "#320066",
+              error: "#ff6e84",
+              surface: "#0a0e14",
+              "secondary-fixed": "#b6d4ff",
+              "on-surface-variant": "#a8abb3",
+              "tertiary-fixed-dim": "#aaf0b0",
+            },
+            fontFamily: {
+              headline: ["Space Grotesk"],
+              body: ["Inter"],
+              label: ["Inter"],
+              mono: ["JetBrains Mono"],
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #20262f;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #44484f;
+      }
+
+      .code-area::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .code-area::-webkit-scrollbar-thumb {
+        background: #20262f;
+        border-radius: 4px;
+      }
+      .code-area::-webkit-scrollbar-thumb:hover {
+        background: #44484f;
+      }
+
+      .glass-panel {
+        background: rgba(32, 38, 47, 0.7);
+        backdrop-filter: blur(12px);
+      }
+      .editor-gutter {
+        user-select: none;
+        border-right: 1px solid rgba(68, 72, 79, 0.15);
+      }
+
+      /* Syntax Colors */
+      .tok-key {
+        color: #bc8cff;
+      }
+      .tok-string {
+        color: #ebffe7;
+      }
+      .tok-number {
+        color: #b6d4ff;
+      }
+      .tok-keyword {
+        color: #ffb2b9;
+      }
+      .tok-bracket {
+        color: #f1f3fc;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-surface font-body selection:bg-primary/30 h-screen flex flex-col overflow-hidden"
+  >
+    <!-- TopAppBar -->
+    <header
+      class="flex justify-between items-center px-6 h-14 w-full z-50 bg-[#0a0e14]/70 backdrop-blur-xl border-b border-white/5 sticky top-0"
+    >
+      <div class="flex items-center gap-8">
+        <a
+          href="https://toonbeautify.com"
+          class="text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#c49aff] to-[#e0c3ff] font-headline drop-shadow-[0_0_12px_rgba(196,154,255,0.4)]"
+          >Toon<span
+            class="font-light opacity-80 text-white transition-colors duration-300"
+            >Beautify</span
+          ></a
+        >
+        <nav class="hidden md:flex gap-6 items-center">
+          <a
+            class="font-['Space_Grotesk'] tracking-wide uppercase text-sm text-[#c49aff] border-b-2 border-[#c49aff] pb-1"
+            href="#"
+            >Editor</a
+          >
+        </nav>
+      </div>
+    </header>
+    <!-- Toolbar Sub-header -->
+    <div
+      class="h-12 bg-surface-container-low flex items-center px-4 gap-2 border-y border-outline-variant/10"
+    >
+      <button
+        id="btn-format"
+        class="flex items-center gap-2 px-4 py-1.5 bg-gradient-to-br from-primary to-primary-dim text-on-primary rounded-md text-sm font-medium hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(196,154,255,0.3)] transition-all duration-300 active:scale-95"
+      >
+        <span
+          class="material-symbols-outlined text-[18px] animate-pulse"
+          data-icon="auto_fix_high"
+          >auto_fix_high</span
+        >
+        Format
+      </button>
+      <button
+        id="btn-minify"
+        class="flex items-center gap-2 px-3 py-1.5 text-primary hover:bg-surface-bright rounded-md text-sm font-medium hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
+      >
+        <span class="material-symbols-outlined text-[18px]" data-icon="compress"
+          >compress</span
+        >
+        Minify
+      </button>
+      <div class="w-px h-6 bg-outline-variant/30 mx-2"></div>
+      <button
+        id="btn-upload"
+        class="flex items-center gap-2 px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-md text-sm font-medium hover:-translate-y-0.5 transition-all duration-200"
+        title="Upload .toon file"
+      >
+        <span
+          class="material-symbols-outlined text-[18px]"
+          data-icon="upload_file"
+          >upload_file</span
+        >
+        Upload
+      </button>
+      <button
+        id="btn-download"
+        class="flex items-center gap-2 px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-md text-sm font-medium hover:-translate-y-0.5 transition-all duration-200"
+      >
+        <span class="material-symbols-outlined text-[18px]" data-icon="download"
+          >download</span
+        >
+        Download
+      </button>
+      <div class="flex-grow"></div>
+      <button
+        id="btn-copy"
+        class="flex items-center gap-2 px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-md text-sm font-medium hover:-translate-y-0.5 transition-all duration-200"
+      >
+        <span
+          class="material-symbols-outlined text-[18px]"
+          data-icon="content_copy"
+          >content_copy</span
+        >
+        Copy
+      </button>
+      <button
+        id="btn-clear"
+        class="flex items-center gap-2 px-3 py-1.5 text-error-dim hover:bg-error-container/20 border border-transparent hover:border-error/20 rounded-md text-sm font-medium hover:-translate-y-0.5 transition-all duration-200"
+      >
+        <span
+          class="material-symbols-outlined text-[18px]"
+          data-icon="delete_sweep"
+          >delete_sweep</span
+        >
+        Clear
+      </button>
+    </div>
+    <!-- Main Workspace -->
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Editor Canvas -->
+      <main class="flex-1 flex flex-col relative">
+        <!-- Error Bar (Conditional Appearance) -->
+        <div
+          class="hidden bg-error-container/10 border-b border-error/20 px-4 py-2 flex items-center justify-between text-sm"
+          id="error-bar"
+        >
+          <div class="flex items-center gap-2 text-error">
+            <span
+              class="material-symbols-outlined text-[18px]"
+              data-icon="error"
+              >error</span
+            >
+            <span
+              >Unexpected token
+              <code class="font-mono bg-error-container/20 px-1 rounded"
+                >"}"</code
+              >
+              at line 14:12</span
+            >
+          </div>
+          <button
+            class="material-symbols-outlined text-on-surface-variant hover:text-on-surface"
+            data-icon="close"
+            onclick="this.parentElement.classList.add('hidden')"
+          >
+            close
+          </button>
+        </div>
+        <div class="flex-1 flex overflow-hidden">
+          <!-- Input Pane -->
+          <section
+            class="flex-1 flex flex-col bg-surface-container-low transition-colors duration-300 focus-within:bg-[#0f141a]/60 relative z-10"
+          >
+            <div
+              class="h-8 flex items-center px-4 bg-surface-dim text-[10px] uppercase tracking-widest text-on-surface-variant font-medium"
+            >
+              Input
+            </div>
+            <div
+              class="flex-1 flex font-mono text-[13px] leading-relaxed overflow-hidden code-area"
+            >
+              <div
+                id="input-line-numbers"
+                class="editor-gutter w-12 flex flex-col items-end px-3 py-4 text-outline-variant/50 bg-surface-dim"
+              >
+                <span>1</span>
+              </div>
+              <textarea
+                id="raw-input"
+                class="flex-1 p-4 overflow-auto focus:outline-none bg-transparent resize-none outline-none text-on-surface whitespace-pre code-area"
+                spellcheck="false"
+              >
+{
+  "project": "ToonBeautify",
+  "url": "https://toonbeautify.com",
+  "status": "live"
+}</textarea
+              >
+            </div>
+          </section>
+          <!-- Divider -->
+          <div class="w-[2px] bg-surface-dim"></div>
+          <!-- Output Pane -->
+          <section
+            class="flex-1 flex flex-col bg-surface-container transition-colors duration-300 hover:bg-surface-container/80"
+          >
+            <div
+              class="h-8 flex items-center px-4 bg-surface-dim text-[10px] uppercase tracking-widest text-on-surface-variant font-medium justify-between"
+            >
+              <span>Formatted Output</span>
+              <div class="flex gap-2">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span class="text-[9px]">Valid Syntax</span>
+              </div>
+            </div>
+            <div
+              class="flex-1 flex font-mono text-[13px] leading-relaxed overflow-hidden code-area"
+            >
+              <div
+                id="output-line-numbers"
+                class="editor-gutter w-12 flex flex-col items-end px-3 py-4 text-outline-variant/50 bg-surface-container-low"
+              >
+                <span>1</span>
+              </div>
+              <div
+                class="flex-1 p-4 overflow-auto bg-surface-container-high/30 code-area"
+              >
+                <pre
+                  id="output-pre"
+                  class="whitespace-pre-wrap text-on-surface"
+                ></pre>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- Editor Footer -->
+        <div
+          class="h-6 bg-surface-dim flex items-center px-4 gap-6 text-[10px] font-mono text-outline-variant"
+        >
+          <span>Ln 1, Col 1</span>
+          <span>Spaces: 2</span>
+          <span>UTF-8</span>
+          <div class="flex-grow"></div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
